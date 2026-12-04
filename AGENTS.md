@@ -1,4 +1,4 @@
-# Travel Search Results Page (Community)
+# Dermalux Flex MD – Treatment Results Page
 
 React + Vite + Tailwind CSS project running inside Figma Make.
 
