@@ -2,7 +2,12 @@ import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from './ui/dialog';
 import { BeforeAfterSlider } from './BeforeAfterSlider';
 import { ImageWithFallback } from './figma/ImageWithFallback';
-import { CONCERNS, resultImages, type TreatmentResult } from '../data/treatmentResults';
+import {
+  CONCERNS,
+  resultImages,
+  sessionMinutes,
+  type TreatmentResult,
+} from '../data/treatmentResults';
 
 interface TreatmentDetailDialogProps {
   result: TreatmentResult | null;
@@ -72,8 +77,11 @@ export function TreatmentDetailDialog({ result, onClose }: TreatmentDetailDialog
 
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               <Info label="Tình trạng" value={CONCERNS[result.concern]} />
-              <Info label="Số buổi chiếu" value={`${result.sessions} buổi`} />
-              <Info label="Thời gian" value={result.weeks ? `${result.weeks} tuần` : '—'} />
+              <Info
+                label="Số buổi chiếu"
+                value={`${result.sessions} buổi${result.weeks ? ` · ${result.weeks} tuần` : ''}`}
+              />
+              <Info label="Thời gian" value={`${sessionMinutes(result)} phút / buổi`} />
               <Info label="Thiết bị" value="Dermalux Flex MD" />
             </div>
 

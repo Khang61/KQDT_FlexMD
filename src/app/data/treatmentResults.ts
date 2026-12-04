@@ -44,10 +44,19 @@ export interface TreatmentResult {
   concern: Concern;
   sessions: number;
   weeks?: number;
+  /** Thời gian mỗi buổi chiếu (phút). Bỏ trống = DEFAULT_SESSION_MINUTES */
+  sessionMinutes?: number;
   /** Spa / phòng khám cung cấp hình ảnh */
   clinic: string;
   location?: string;
   note?: string;
+}
+
+/** Thời gian mỗi buổi chiếu Flex MD áp dụng cho mọi ca (trừ khi ca đó ghi riêng sessionMinutes) */
+export const DEFAULT_SESSION_MINUTES = 30;
+
+export function sessionMinutes(result: TreatmentResult): number {
+  return result.sessionMinutes ?? DEFAULT_SESSION_MINUTES;
 }
 
 const IMAGE_DIR = `${import.meta.env.BASE_URL}results/flex-md/`;
