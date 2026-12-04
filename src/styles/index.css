@@ -1,0 +1,15 @@
+@import './fonts.css';
+@import './tailwind.css';
+@import './theme.css';
+
+/* Trang chỉ dùng giao diện sáng: tránh việc Windows/macOS ở chế độ tối
+   vẽ danh sách xổ xuống (select) nền đen, chữ đen. */
+:root {
+  color-scheme: light;
+}
+
+select,
+select option {
+  background-color: #fff;
+  color: #111827;
+}
