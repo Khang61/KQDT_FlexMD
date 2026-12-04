@@ -208,14 +208,8 @@ export const treatmentResults: TreatmentResult[] = [
   },
 ];
 
-export const MAX_SESSIONS = Math.max(...treatmentResults.map((r) => r.sessions));
-
 /** Tình trạng có ít nhất một ca, theo đúng thứ tự CONCERNS */
 export const AVAILABLE_CONCERNS = CONCERN_ORDER.filter((c) =>
   treatmentResults.some((r) => r.concern === c),
 );
 
-/** Danh sách spa / phòng khám (không trùng lặp) */
-export const CLINICS = Array.from(new Set(treatmentResults.map((r) => r.clinic))).sort((a, b) =>
-  a.localeCompare(b, 'vi'),
-);

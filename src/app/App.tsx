@@ -3,22 +3,9 @@ import { ArrowUpDown } from 'lucide-react';
 import { TreatmentCard } from './components/TreatmentCard';
 import { TreatmentDetailDialog } from './components/TreatmentDetailDialog';
 import { DEFAULT_FILTERS, FilterSidebar, type FilterState } from './components/FilterSidebar';
-import {
-  CONCERNS,
-  CONCERN_ORDER,
-  treatmentResults,
-  type TreatmentResult,
-} from './data/treatmentResults';
+import { CONCERN_ORDER, treatmentResults, type TreatmentResult } from './data/treatmentResults';
 
 type SortOption = 'concern' | 'sessions-low' | 'sessions-high';
-
-/** Chữ thường, bỏ dấu tiếng Việt — để gõ "mun" vẫn tìm ra "Mụn" */
-const normalize = (text: string) =>
-  text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd');
 
 function App() {
   const [filters, setFilters] = useState<FilterState>(DEFAULT_FILTERS);
@@ -26,20 +13,9 @@ function App() {
   const [selected, setSelected] = useState<TreatmentResult | null>(null);
 
   const filteredAndSortedResults = useMemo(() => {
-    const query = normalize(filters.search.trim());
-
-    const filtered = treatmentResults.filter((item) => {
-      if (query) {
-        const haystack = normalize(
-          [item.title, CONCERNS[item.concern], item.clinic, item.location ?? ''].join(' '),
-        );
-        if (!haystack.includes(query)) return false;
-      }
-      if (item.sessions > filters.maxSessions) return false;
-      if (filters.concern && item.concern !== filters.concern) return false;
-      if (filters.clinic && item.clinic !== filters.clinic) return false;
-      return true;
-    });
+    const filtered = treatmentResults.filter(
+      (item) => !filters.concern || item.concern === filters.concern,
+    );
 
     // Array.sort giữ nguyên thứ tự gốc khi bằng nhau
     return filtered.sort((a, b) => {
